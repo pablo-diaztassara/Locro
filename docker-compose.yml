@@ -1,6 +1,7 @@
 services:
   locro-web:
     container_name: locro-web
+    pull_policy: build
     build:
       context: ./apps/web
       dockerfile: Dockerfile
