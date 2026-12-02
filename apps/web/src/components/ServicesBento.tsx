@@ -1,6 +1,20 @@
+import { Fragment } from "react";
+
+const pack01Deliverables = [
+  "Relevamiento de flujos y herramientas actuales",
+  "Detección de cuellos de botella y carga manual",
+  "Plan priorizado por impacto y esfuerzo",
+];
+
+const pack04Deliverables = [
+  "Sistemas de gestión y tableros operativos",
+  "Portales para clientes, proveedores o equipo comercial",
+  "Integración directa con facturación, stock y medios de pago",
+];
+
 const flowSteps = [
   "Web / WhatsApp",
-  "n8n + reglas",
+  "Reglas e integraciones",
   "Tu CRM / Sheets",
   "Alerta al equipo",
 ];
@@ -36,13 +50,24 @@ export function ServicesBento() {
               </span>
             </div>
             <h3 className="mt-4 font-display text-[24px] leading-[1.2] font-bold tracking-[-0.02em]">
-              Diagnóstico &amp; Mapa de Procesos
+              Relevamiento &amp; Mapa de Procesos
             </h3>
             <p className="mt-3 text-[15.5px] leading-[1.6] text-locro-ink/85">
               Relevamos tu operación real, detectamos cuellos de botella y te
               entregamos una hoja de ruta priorizada por impacto en horas y
               plata.
             </p>
+            <ul className="mt-5 space-y-2 text-[14px] leading-[1.5] text-locro-ink/90">
+              {pack01Deliverables.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-locro-ink"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
           <p className="mt-6 border-t border-locro-ink/15 pt-4 font-mono text-[12.5px] font-medium">
             Ideal si sabés que perdés tiempo pero no por dónde empezar.
@@ -63,21 +88,22 @@ export function ServicesBento() {
             </h3>
             <p className="mt-3 text-[15.5px] leading-[1.6] text-locro-ink-muted">
               Conectamos formularios, WhatsApp, planillas, CRM y facturación con
-              flujos en n8n y APIs para eliminar el copiar y pegar manual de
-              todos los días.
+              reglas automáticas e integraciones para eliminar el copiar y pegar
+              manual de todos los días.
             </p>
           </div>
 
           {/* Diagrama limpio estilo circuito */}
-          <div className="mt-7 rounded-[14px] border border-locro-border bg-locro-bg p-4">
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div
+            aria-label="Flujo de automatización"
+            className="mt-7 rounded-[14px] border border-locro-border bg-locro-bg p-4"
+          >
+            <div className="flex flex-col gap-1.5 sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center sm:gap-x-2.5 sm:gap-y-2.5">
               {flowSteps.map((step, index) => (
-                <div key={step} className="flex items-center gap-2 sm:gap-3">
-                  <span className="inline-flex items-center gap-2 rounded-[10px] border border-locro-border bg-locro-surface px-3 py-1.5 font-mono text-[12px] font-medium text-locro-ink">
+                <Fragment key={step}>
+                  <span className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border border-locro-border bg-locro-surface px-3 py-1.5 font-mono text-[12px] font-medium text-locro-ink">
                     <span
-                      className={`h-2 w-2 rounded-full ${
-                        index === 1 ? "bg-locro-accent" : "bg-locro-ink"
-                      }`}
+                      className="h-1.5 w-1.5 shrink-0 rounded-full bg-locro-ink"
                       aria-hidden="true"
                     />
                     {step}
@@ -85,12 +111,15 @@ export function ServicesBento() {
                   {index < flowSteps.length - 1 && (
                     <span
                       aria-hidden="true"
-                      className="font-mono text-[13px] text-locro-ink-muted"
+                      className={`justify-center font-mono text-[13px] text-locro-ink-muted ${
+                        index === 1 ? "flex sm:hidden" : "flex sm:inline-flex"
+                      }`}
                     >
-                      →
+                      <span className="sm:hidden">↓</span>
+                      <span className="hidden sm:inline">→</span>
                     </span>
                   )}
-                </div>
+                </Fragment>
               ))}
             </div>
           </div>
@@ -110,8 +139,8 @@ export function ServicesBento() {
             </h3>
             <p className="mt-3 text-[15.5px] leading-[1.6] text-locro-sand">
               Asistentes entrenados con tu catálogo, precios y políticas que
-              responden consultas 24/7 por WhatsApp o web, califican clientes y
-              agendan reuniones directo en tu calendario.
+              responden consultas 24/7 por WhatsApp, web o redes sociales,
+              califican clientes y agendan reuniones directo en tu calendario.
             </p>
           </div>
 
@@ -125,7 +154,7 @@ export function ServicesBento() {
             <div>
               <p className="font-mono text-[12px] text-locro-maize">02 · califica</p>
               <p className="mt-1 text-[13.5px] text-locro-sand">
-                Filtra consultas y junta los datos antes de pasar a ventas.
+                Filtra consultas y reúne los datos clave antes de pasar a ventas.
               </p>
             </div>
             <div>
@@ -151,12 +180,24 @@ export function ServicesBento() {
             </h3>
             <p className="mt-3 text-[15.5px] leading-[1.6] text-locro-ink-muted">
               Aplicaciones web internas, portales de clientes, tableros de
-              gestión o conectores a medida cuando tu Excel ya explotó y ningún
-              software enlatado encaja.
+              gestión o conectores a medida cuando las planillas ya no alcanzan
+              y ningún sistema enlatado encaja.
             </p>
+            <ul className="mt-5 space-y-2 text-[14px] leading-[1.5] text-locro-ink">
+              {pack04Deliverables.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-locro-accent"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
           <p className="mt-6 border-t border-locro-border pt-4 font-mono text-[12.5px] text-locro-ink-muted">
-            Construido sobre tu ERP/stack actual, sin licencias por usuario.
+            Desarrollado sobre tu ERP y sistemas actuales, a medida de tu
+            operación.
           </p>
         </article>
       </div>

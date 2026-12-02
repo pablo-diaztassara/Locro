@@ -1,29 +1,12 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { InstagramIcon, MailIcon } from "@/components/SocialIcons";
+import { buildWhatsAppHref } from "@/lib/whatsapp";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-const WHATSAPP_PREFILL =
-  "Hola { locro. }, quiero coordinar un diagnóstico de 20 min para mi negocio";
-
-function getWhatsAppHref(): string {
-  const baseUrl = (process.env.NEXT_PUBLIC_WHATSAPP_URL ?? "").trim();
-  const encodedText = encodeURIComponent(WHATSAPP_PREFILL);
-
-  if (!baseUrl) {
-    return `https://wa.me/?text=${encodedText}`;
-  }
-
-  if (baseUrl.includes("text=")) {
-    return baseUrl;
-  }
-
-  const separator = baseUrl.includes("?") ? "&" : "?";
-  return `${baseUrl}${separator}text=${encodedText}`;
-}
-
-const WHATSAPP_HREF = getWhatsAppHref();
+const WHATSAPP_HREF = buildWhatsAppHref();
 
 export function ContactSection() {
   const [name, setName] = useState("");
@@ -72,7 +55,7 @@ export function ContactSection() {
       setStatus("success");
       setFeedback(
         data.message ||
-          "Recibimos tu mensaje. En menos de 24 horas hábiles te respondemos para coordinar el diagnóstico."
+          "Recibimos tu mensaje. En menos de 24 horas hábiles te respondemos para coordinar la charla inicial."
       );
       setName("");
       setEmail("");
@@ -90,22 +73,22 @@ export function ContactSection() {
   return (
     <section
       id="diagnostico"
-      className="mx-auto max-w-[1200px] scroll-mt-24 px-5 py-12 sm:px-8 sm:py-16"
+      className="mx-auto max-w-[1200px] scroll-mt-24 px-5 pt-12 pb-16 sm:px-8 sm:py-16"
     >
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Columna izquierda informativa */}
         <div className="flex flex-col justify-between rounded-[20px] bg-locro-surface-dark p-7 text-locro-ink-on-dark sm:p-10 lg:col-span-5">
           <div>
             <p className="font-mono text-[13px] font-medium text-locro-maize">
-              {"// 06 diagnóstico inicial"}
+              {"// 06 primera charla"}
             </p>
             <h2 className="mt-4 font-display text-[30px] leading-[1.12] font-bold tracking-[-0.02em] sm:text-[36px]">
               Contanos qué proceso querés ordenar
             </h2>
             <p className="mt-4 text-[15.5px] leading-[1.6] text-locro-sand">
-              Agendamos una charla directa de 20 minutos para ver tus
-              herramientas actuales y detectar dónde podés ahorrar horas rápido.
-              Sin compromiso ni presentaciones eternas.
+              Arrancamos con una charla directa para ver tus herramientas
+              actuales, detectar dónde se pierde tiempo y armar un plan claro.
+              Sin compromiso ni vueltas.
             </p>
 
             <div className="mt-6">
@@ -137,26 +120,26 @@ export function ContactSection() {
 
           <div className="mt-8 space-y-3 border-t border-locro-sand/20 pt-6 text-[14px] text-locro-sand">
             <p>
-              <span className="font-mono text-locro-maize">mail:</span>{" "}
               <a
                 href="mailto:somoslocro@gmail.com"
-                className="underline decoration-locro-sand/40 underline-offset-4 transition-colors hover:text-white"
+                className="inline-flex items-center gap-2.5 text-locro-ink-on-dark/90 underline decoration-locro-sand/40 underline-offset-4 transition-colors hover:text-locro-maize"
               >
-                somoslocro@gmail.com
+                <MailIcon className="shrink-0 text-locro-maize" />
+                <span>somoslocro@gmail.com</span>
               </a>
             </p>
             <p>
-              <span className="font-mono text-locro-maize">redes:</span>{" "}
               <a
                 href="https://instagram.com/somoslocro"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-locro-sand/40 underline-offset-4 transition-colors hover:text-white"
+                className="inline-flex items-center gap-2.5 text-locro-ink-on-dark/90 underline decoration-locro-sand/40 underline-offset-4 transition-colors hover:text-locro-maize"
               >
-                @somoslocro
+                <InstagramIcon className="shrink-0 text-locro-maize" />
+                <span>@somoslocro</span>
               </a>
             </p>
-            <p className="font-mono text-[12px] text-locro-sand/80">
+            <p className="pt-1 font-mono text-[12px] text-locro-sand/80">
               Respuesta garantizada en menos de 24h hábiles.
             </p>
           </div>
@@ -320,7 +303,7 @@ export function ContactSection() {
                 >
                   {status === "submitting"
                     ? "Enviando consulta..."
-                    : "Pedir diagnóstico de 20 min"}
+                    : "Enviar consulta"}
                 </button>
                 <span className="font-mono text-[12px] text-locro-ink-muted">
                   Sin spam. Respondemos nosotros directo.

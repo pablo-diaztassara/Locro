@@ -10,12 +10,12 @@ interface ProjectCase {
 const projectCases: ProjectCase[] = [
   {
     code: "proy_01",
-    tag: "software_a_medida",
+    tag: "software a medida",
     sector: "Gimnasios & Centros de Entrenamiento",
     problem:
       "Control de cuotas, vencimientos y asistencia llevado a mano en planillas o cuadernos.",
     solution:
-      "App integral de gestión de socios, planes, pagos, control de accesos y avisos automáticos de vencimiento para que no se escape ninguna cuota.",
+      "Gestión de socios, planes y pagos, control de accesos y avisos automáticos de vencimiento para que no se escape ninguna cuota.",
     highlights: ["Socios y planes", "Control de accesos", "Avisos de vencimiento"],
   },
   {
@@ -25,7 +25,7 @@ const projectCases: ProjectCase[] = [
     problem:
       "Inventario desactualizado entre el local, planillas de Excel y las consultas que entran por WhatsApp.",
     solution:
-      "Sistema a medida para controlar stock y ventas en tiempo real, conectado a tienda online y canal directo de contacto y seguimiento con clientes.",
+      "Sistema a medida para controlar stock y ventas en tiempo real, conectado a tu tienda online y al seguimiento de consultas y clientes.",
     highlights: ["Stock en tiempo real", "Tienda online", "Seguimiento de clientes"],
   },
   {
@@ -36,7 +36,7 @@ const projectCases: ProjectCase[] = [
       "Superposición de horarios entre profesionales que alquilan consultorios y turnos de pacientes coordinados por mensajes sueltos.",
     solution:
       "Plataforma para gestionar disponibilidad y alquiler de consultorios por bloque + agenda de turnos de pacientes con confirmaciones y recordatorios automáticos.",
-    highlights: ["Alquiler por bloque", "Agenda de turnos", "Recordatorios automáticos"],
+    highlights: ["Alquiler por bloque", "Agenda y turnos", "Recordatorios"],
   },
   {
     code: "proy_04",
@@ -45,8 +45,8 @@ const projectCases: ProjectCase[] = [
     problem:
       "Consultas repetitivas fuera de horario, datos copiados a mano entre sistemas y presupuestos sin seguimiento.",
     solution:
-      "Flujos en n8n y agentes de IA conectados a WhatsApp Business, planillas y sistemas locales (Tango/Colppy/Xubio/Mercado Pago) para responder rápido y ordenar cada lead.",
-    highlights: ["WhatsApp Business", "n8n + Agentes IA", "Tango / Colppy / MP"],
+      "Automatizaciones y agentes de IA conectados a WhatsApp Business, planillas y sistemas de gestión o cobros (Tango, Colppy, Xubio o Mercado Pago) para responder rápido y ordenar cada consulta.",
+    highlights: ["WhatsApp Business", "Automatización + IA", "Tango / Colppy / MP"],
   },
 ];
 
@@ -73,7 +73,7 @@ export function UseCasesSection() {
         {projectCases.map((item) => (
           <article
             key={item.code}
-            className="bento-card bento-card-interactive flex flex-col justify-between p-7 sm:p-8"
+            className="bento-card flex h-full flex-col justify-between border border-locro-border p-7 sm:p-8"
           >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -114,7 +114,7 @@ export function UseCasesSection() {
               {item.highlights.map((highlight) => (
                 <span
                   key={highlight}
-                  className="rounded-[8px] border border-locro-border bg-locro-bg px-2.5 py-1 font-mono text-[11.5px] text-locro-ink-muted"
+                  className="whitespace-nowrap rounded-[8px] border border-locro-border bg-locro-bg px-2.5 py-1 font-mono text-[11.5px] text-locro-ink-muted"
                 >
                   {highlight}
                 </span>

@@ -53,6 +53,8 @@ Este archivo es la **fuente de verdad operativa** para cualquier persona o agent
 - **Voseo argentino profesional**, claro, directo y sin humo tech.
 - Hablar de problemas concretos (horas perdidas, planillas manuales, datos duplicados, atención lenta) y soluciones medibles.
 - Evitar buzzwords vacíos ("disruptivo", "sinergia", "revolucionario", "transformación digital 360").
+- **Sin herramientas internas ni stack propio en el copy público:** No mencionar `n8n` ni exponer herramientas internas de orquestación o backend propio en textos, etiquetas, chips o diagramas de la web. Priorizar siempre el resultado operativo, la integración con lo que la Pyme ya usa y las reglas/acciones del negocio (ej. *"reglas automáticas e integraciones"*).
+- **Sin modelo comercial único implícito:** No asumir ni prometer en el copy público esquemas fijos como entrega "llave en mano", cesión de código/cuentas 100% a nombre del cliente, "sin licencias por usuario" ni abonos cerrados. La modalidad (desarrollo a medida, servicio gestionado, licenciamiento o soporte) se define caso por caso con cada cliente.
 
 ---
 

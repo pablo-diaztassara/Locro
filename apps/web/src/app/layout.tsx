@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { FloatingContactWidget } from "@/components/FloatingContactWidget";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     "software a medida pymes argentina",
     "automatización de procesos pymes",
     "agentes de ia whatsapp",
-    "n8n argentina",
+    "automatización operativa argentina",
     "desarrollo de software a medida",
     "locro ia",
   ],
@@ -119,6 +120,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        <FloatingContactWidget />
       </body>
     </html>
   );

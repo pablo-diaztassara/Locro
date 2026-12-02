@@ -125,7 +125,7 @@ export async function POST(request: NextRequest) {
     {
       ok: true,
       message:
-        "Recibimos tu mensaje. En menos de 24 horas hábiles te respondemos para coordinar el diagnóstico.",
+        "Recibimos tu mensaje. En menos de 24 horas hábiles te respondemos para coordinar la charla inicial.",
     },
     { status: 200 }
   );

@@ -9,42 +9,42 @@ interface FaqItem {
 
 const faqItems: FaqItem[] = [
   {
-    question: "¿Necesito saber de tecnología para usar lo que arman?",
+    question: "¿Tengo que cambiar mi sistema actual o planillas para empezar?",
     answer:
-      "Para nada. Diseñamos todo para que tu equipo siga operando desde las herramientas que ya conoce (WhatsApp, planillas, mail o su ERP) y entregamos una capacitación práctica de 45 minutos junto con guías simples en español.",
+      "No. Trabajamos sobre lo que ya usás hoy —planillas, WhatsApp, mail, tienda o sistema de gestión— y conectamos lo que hace falta sin frenar tu operación.",
   },
   {
     question: "¿Esto reemplaza a mi equipo?",
     answer:
-      "No. La idea es sacarle de encima la carga repetitiva —copiar datos, responder siempre lo mismo o cruzar planillas— para que tu gente dedique esas horas a vender mejor, atender casos complejos y tomar decisiones.",
-  },
-  {
-    question: "¿A nombre de quién quedan el código, las cuentas y los flujos?",
-    answer:
-      "100% a nombre de tu empresa, desde el día uno. No usamos plataformas cerradas ni te atamos con licencias propietarias: el código, los flujos de n8n y las credenciales son tuyos, sin lock-in.",
+      "No. La idea es sacarle de encima la carga repetitiva —copiar datos, responder siempre lo mismo o armar reportes a mano— para que tu gente dedique ese tiempo a vender, atender mejor y resolver lo que importa.",
   },
   {
     question:
-      "¿Cómo se arranca sin comprometer un presupuesto grande de entrada?",
+      "¿Si usamos IA para responder o cotizar, no va a inventar cosas o confundir a mis clientes?",
     answer:
-      "Arrancamos con un diagnóstico de 20 minutos sin cargo y proponemos un primer módulo chico, con alcance cerrado y retorno rápido (1 a 4 semanas). Recién cuando ves resultados reales decidís si querés seguir sumando procesos.",
+      "Diseñamos la IA con reglas claras, información real de tu negocio y límites bien definidos. Si una consulta requiere criterio humano o no está clara, deriva a tu equipo en vez de adivinar.",
   },
   {
-    question: "¿Qué costos externos hay aparte del desarrollo?",
+    question: "¿Cuánto tiempo le va a demandar a mi equipo durante el armado?",
     answer:
-      "Total transparencia: los consumos de terceros —como APIs de IA (OpenAI/Anthropic), WhatsApp Business API o hosting— se configuran directo en cuentas a tu nombre, sin recargos ocultos. Antes de arrancar te estimamos ese gasto mensual.",
+      "Pedimos lo justo y necesario al principio para entender cómo trabajás hoy. Después avanzamos nosotros y coordinamos validaciones cortas para no sacarle horas clave a tu operación.",
   },
   {
-    question: "¿Qué pasa si algo falla o quiero sumar funciones después?",
+    question:
+      "¿Cómo podemos empezar de a poco sin comprometer un presupuesto grande de entrada?",
     answer:
-      "Cada entrega incluye capacitación para tu equipo, documentación clara y garantía para ajustes iniciales. Además, si querés seguir sumando módulos o delegar el mantenimiento, ofrecemos un abono mensual opcional de soporte y evolución continua.",
+      "Arrancamos con una charla inicial sin cargo y definimos juntos una primera etapa acotada, con alcance claro y foco en resolver un cuello de botella concreto. Recién cuando ves resultados decidís cómo seguir.",
+  },
+  {
+    question:
+      "¿Qué costos externos pueden existir y qué pasa si quiero sumar cambios después?",
+    answer:
+      "Antes de arrancar te detallamos si hace falta algún servicio de terceros —como mensajería, hosting o modelos de IA— y estimamos ese costo mensual sin sorpresas. Después podés sumar mejoras, nuevos procesos o acompañamiento continuo a medida que crece tu negocio.",
   },
 ];
 
 export function FaqSection() {
-  const [openItems, setOpenItems] = useState<Record<number, boolean>>({
-    0: true,
-  });
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const sectionHeadingId = useId();
   const panelRefs = useRef<Array<HTMLDivElement | null>>([]);
 
@@ -54,7 +54,7 @@ export function FaqSection() {
     panelRefs.current.forEach((panel, index) => {
       if (!panel) return;
       const handleBeforeMatch = () => {
-        setOpenItems((prev) => ({ ...prev, [index]: true }));
+        setOpenIndex(index);
       };
       panel.addEventListener("beforematch", handleBeforeMatch);
       cleanups.push(() =>
@@ -68,7 +68,7 @@ export function FaqSection() {
   }, []);
 
   const toggleItem = (index: number) => {
-    setOpenItems((prev) => ({ ...prev, [index]: !prev[index] }));
+    setOpenIndex((prev) => (prev === index ? null : index));
   };
 
   return (
@@ -89,15 +89,14 @@ export function FaqSection() {
             Lo que más nos preguntan antes de empezar
           </h2>
           <p className="mt-3 text-[15.5px] leading-[1.6] text-locro-ink-muted">
-            Respuestas directas sobre cómo trabajamos, costos y propiedad de tus
-            herramientas. Si te queda alguna duda puntual, la vemos en el
-            diagnóstico.
+            Respuestas directas sobre cómo trabajamos, modalidades y alcance. Si
+            te queda alguna duda puntual, la vemos en la charla inicial.
           </p>
         </div>
 
         <div className="space-y-3 lg:col-span-8">
           {faqItems.map((item, index) => {
-            const isOpen = Boolean(openItems[index]);
+            const isOpen = openIndex === index;
 
             return (
               <div key={item.question} className="bento-card overflow-hidden">
@@ -111,7 +110,7 @@ export function FaqSection() {
                     <span
                       aria-hidden="true"
                       className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-locro-border bg-locro-bg text-locro-accent motion-safe:transition-transform motion-safe:duration-200 ${
-                        isOpen ? "rotate-90" : "rotate-0"
+                        isOpen ? "rotate-180" : "rotate-0"
                       }`}
                     >
                       <svg
@@ -121,7 +120,7 @@ export function FaqSection() {
                         fill="none"
                       >
                         <path
-                          d="M4.5 2.5L8 6L4.5 9.5"
+                          d="M2.5 4.5L6 8L9.5 4.5"
                           stroke="currentColor"
                           strokeWidth="1.8"
                           strokeLinecap="round"

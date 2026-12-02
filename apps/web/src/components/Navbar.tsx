@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { ThemeToggle } from "./ThemeToggle";
 
 const navItems = [
   { href: "#problemas", label: "Problemas" },
@@ -68,8 +67,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
-          <ThemeToggle />
+        <div className="hidden items-center md:flex">
           <a
             href="#diagnostico"
             className="inline-flex items-center justify-center rounded-[12px] bg-locro-accent px-5 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-locro-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-locro-accent focus-visible:ring-offset-2 focus-visible:ring-offset-locro-bg"
@@ -78,8 +76,6 @@ export function Navbar() {
           </a>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
-        <ThemeToggle />
         <button
           type="button"
           aria-expanded={menuOpen}
@@ -108,7 +104,6 @@ export function Navbar() {
             </svg>
           )}
         </button>
-        </div>
       </div>
 
       {menuOpen && (

@@ -3,25 +3,25 @@ const problems = [
     code: "// 01",
     title: "Consultas que se enfrían",
     description:
-      "Mensajes por WhatsApp o web que tardan horas en responderse y ventas que se pierden fuera de horario comercial.",
+      "Mensajes por WhatsApp o web que tardan horas en responderse y ventas que se pierden, sobre todo fuera de horario.",
   },
   {
     code: "// 02",
     title: "Carga manual duplicada",
     description:
-      "Tu equipo copia datos todos los días desde PDFs, mails o chats hacia planillas de Excel o al sistema de gestión.",
+      "Tu equipo copia a mano todos los días desde PDFs, mails o chats hacia planillas o el sistema de gestión, con errores y pérdida de tiempo.",
   },
   {
     code: "// 03",
     title: "Presupuestos sin seguimiento",
     description:
-      "Se cotiza bien, pero nadie retoma a los 3 días porque no hay alertas ni un CRM ordenado que avise a tiempo.",
+      "Se cotiza bien, pero nadie retoma a tiempo porque no hay recordatorios ni un seguimiento ordenado de lo que quedó abierto.",
   },
   {
     code: "// 04",
     title: "Datos dispersos para decidir",
     description:
-      "Para saber ventas, stock o estado de pedidos tenés que pedirle un reporte manual a alguien todas las semanas.",
+      "Para ver ventas, stock o estado de pedidos tenés que pedir reportes manuales y cruzar datos de distintos lugares.",
   },
 ];
 
@@ -35,7 +35,8 @@ const existingTools = [
   "Odoo",
   "Tiendanube",
   "Mercado Libre",
-  "n8n",
+  "ERP / Sistemas propios",
+  "Facturación / Stock",
 ];
 
 export function ProblemsSection() {
@@ -49,7 +50,7 @@ export function ProblemsSection() {
           {"// 01 el problema hoy"}
         </p>
         <h2 className="mt-3 font-display text-[28px] leading-[1.15] font-bold tracking-[-0.02em] text-locro-ink sm:text-[36px]">
-          Donde hoy se te escapan horas y ventas
+          Dónde hoy se te escapan horas y ventas
         </h2>
         <p className="mt-3 text-[16px] leading-[1.6] text-locro-ink-muted">
           No hace falta cambiar todo tu negocio para ordenar la operación.
@@ -67,7 +68,7 @@ export function ProblemsSection() {
               <span className="font-mono text-[12px] font-medium text-locro-accent">
                 {problem.code}
               </span>
-              <h3 className="mt-3 font-display text-[20px] leading-[1.25] font-semibold tracking-[-0.015em] text-locro-ink">
+              <h3 className="mt-3 text-balance font-display text-[20px] leading-[1.25] font-semibold tracking-[-0.015em] text-locro-ink sm:min-h-[2.5em]">
                 {problem.title}
               </h3>
               <p className="mt-3 text-[15px] leading-[1.6] text-locro-ink-muted">
@@ -78,7 +79,7 @@ export function ProblemsSection() {
         ))}
       </div>
 
-      <div className="bento-card mt-5 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+      <div className="bento-card mt-5 flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:gap-5 sm:px-6">
         <span className="shrink-0 font-mono text-[13px] font-medium text-locro-ink">
           Nos montamos sobre lo que ya usás:
         </span>
